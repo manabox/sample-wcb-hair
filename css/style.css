@@ -301,6 +301,7 @@ a.button::after,
 }
 
 .hero-image,
+.hero-video,
 .hero::before {
   position: absolute;
   inset: 0;
@@ -308,9 +309,14 @@ a.button::after,
   height: 100%;
 }
 
-.hero-image {
+.hero-image,
+.hero-video {
   z-index: -2;
   object-fit: cover;
+}
+
+.hero-video {
+  pointer-events: none;
 }
 
 .hero::before {
