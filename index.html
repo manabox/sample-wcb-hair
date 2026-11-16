@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WCB Hair は、乾燥が気になる髪のための保湿ケアシリーズ。シャンプーとトリートメントをご紹介します。">
+  <title>WCB Hair | 髪に、ひと晩ぶんのうるおいを。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&amp;family=Zen+Kaku+Gothic+New:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="WCB Hair" width="180" height="40">
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+        メニュー
+      </button>
+      <nav class="site-nav header-nav" id="main-navigation" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="index.html" aria-current="page">ホーム</a></li>
+          <li><a href="products.html">商品紹介</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="images/hero-bg.jpg" alt="やわらかな光と水面" width="1920" height="1320" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow hero-brand" aria-hidden="true" lang="en">WCB Hair</p>
+        <h1 id="hero-title"><span class="hero-phrase">髪に、ひと晩ぶんの</span><span class="hero-phrase">うるおいを。</span></h1>
+        <p class="hero-description"><span class="hero-phrase">乾燥が気になる髪のための、</span><span
+            class="hero-phrase">保湿ケアシリーズ</span></p>
+      </div>
+      <a class="hero-scroll" href="#concept" aria-label="Scroll（コンセプトへ移動）">
+        <span lang="en">Scroll</span>
+      </a>
+    </section>
+
+    <section class="section" id="concept" aria-labelledby="concept-title">
+      <div class="container concept-layout">
+        <img class="concept-image" src="images/concept-hair.jpg" alt="つややかな髪の女性" width="928" height="1232"
+          loading="lazy">
+        <div class="concept-copy">
+          <p class="eyebrow" lang="en">Concept</p>
+          <h2 class="section-title" id="concept-title">毎日のバスタイムを、<br>うるおいの時間に</h2>
+          <p>洗うたびにパサつきが気になる。そんな声から生まれたのが WCB Hair です。洗い上がりのしっとり感にこだわり、毎日使い続けたくなる、やさしい香りに仕上げました。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lineup" aria-labelledby="lineup-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" lang="en">Products</p>
+          <h2 class="section-title" id="lineup-title">商品ラインナップ</h2>
+        </div>
+        <ul class="product-grid">
+          <li>
+            <article class="product-card">
+              <img class="card-image" src="images/products-shampoo.jpg" alt="WCB Hair モイストシャンプーのボトル" width="1024"
+                height="1024" loading="lazy">
+              <div class="card-content">
+                <h3 class="card-title" id="shampoo-name">WCB Hair モイストシャンプー</h3>
+                <div class="card-meta">
+                  <p>2,640円 <span class="tax">（税込）</span></p>
+                  <a class="text-link card-link" href="products.html#shampoo" id="shampoo-link"
+                    aria-labelledby="shampoo-name shampoo-link">詳しく見る</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="product-card">
+              <img class="card-image" src="images/products-treatment.jpg" alt="WCB Hair モイストトリートメントのボトル" width="1024"
+                height="1024" loading="lazy">
+              <div class="card-content">
+                <h3 class="card-title" id="treatment-name">WCB Hair モイストトリートメント</h3>
+                <div class="card-meta">
+                  <p>2,860円 <span class="tax">（税込）</span></p>
+                  <a class="text-link card-link" href="products.html#treatment" id="treatment-link"
+                    aria-labelledby="treatment-name treatment-link">詳しく見る</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <div class="lineup-action">
+          <p>シャンプーとトリートメントの詳細をご覧ください。</p>
+          <a class="button" href="products.html">商品をくわしく見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="contact-banner" aria-labelledby="footer-contact-title">
+      <div class="container section-heading">
+        <p class="eyebrow" lang="en">Contact</p>
+        <h2 class="section-title" id="footer-contact-title">お問い合わせ</h2>
+        <p>商品についてのご質問やご相談はこちらから。</p>
+        <a class="button button-outline" href="contact.html">お問い合わせへ</a>
+      </div>
+    </section>
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="WCB Hair" width="180" height="40" loading="lazy">
+      </a>
+      <nav class="site-nav footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="index.html" aria-current="page">ホーム</a></li>
+          <li><a href="products.html">商品紹介</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <small class="copyright">© WCB Hair</small>
+    </div>
+  </footer>
+</body>
+
+</html>
