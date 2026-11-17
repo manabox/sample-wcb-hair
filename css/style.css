@@ -181,7 +181,7 @@ a.button::after,
 .site-header {
   position: absolute;
   z-index: 2;
-  background: rgba(255, 255, 255, .6);
+  background: #0bd;
   width: 100%;
 }
 
