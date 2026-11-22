@@ -33,6 +33,43 @@ if (menuToggle && mainNavigation) {
   });
 }
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const revealSelector = [
+    ".hero-content > *",
+    ".concept-image",
+    ".concept-copy > *",
+    ".section-heading > *",
+    ".product-grid > li",
+    ".lineup-action"
+  ].join(", ");
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll("main section").forEach((section) => {
+    // 直下の子要素やカード全体を選び、入れ子の画像・文章の二重アニメーションを防ぎます。
+    const revealItems = section.querySelectorAll(revealSelector);
+
+    if (revealItems.length > 0) {
+      revealItems.forEach((item, index) => {
+        item.classList.add("reveal-item");
+        item.style.setProperty("--reveal-index", index);
+      });
+
+      section.classList.add("reveal-group");
+      revealObserver.observe(section);
+    }
+  });
+}
+
 const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
