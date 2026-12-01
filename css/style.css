@@ -323,7 +323,7 @@ a.button::after,
 
 .hero::before {
   z-index: -1;
-  background: radial-gradient(ellipse at center, rgb(247 252 253 / 68%), rgb(247 252 253 / 12%) 85%);
+  background: radial-gradient(ellipse at center, rgb(255 255 255 / 80%), rgb(255 255 255 / 0%) 60%);
   content: "";
 }
 
