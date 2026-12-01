@@ -678,11 +678,19 @@ a.button::after,
 /* JavaScriptで準備した要素だけに適用し、通常はすべての内容を表示します。 */
 @media screen and (prefers-reduced-motion: no-preference) {
   .reveal-item {
+    --reveal-delay: calc(var(--reveal-index, 0) * 0.15s);
     opacity: 0;
     translate: 0 20px;
     filter: blur(8px);
     transition: opacity 0.8s ease-out, translate 0.8s ease-out, filter 0.8s ease-out;
-    transition-delay: calc(var(--reveal-index, 0) * 0.15s);
+    transition-delay: var(--reveal-delay);
+  }
+
+  /* ボタンの色変化にはスタガーの遅延を適用せず、既存のホバー表現を保ちます。 */
+  .button.reveal-item {
+    transition: opacity 0.8s ease-out, translate 0.8s ease-out, filter 0.8s ease-out,
+      background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+    transition-delay: var(--reveal-delay), var(--reveal-delay), var(--reveal-delay), 0s, 0s, 0s;
   }
 
   .reveal-group.is-visible .reveal-item,

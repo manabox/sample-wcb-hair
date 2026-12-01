@@ -150,13 +150,19 @@ if (document.body.hasAttribute("data-droplets") && dropletsEngine) {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  // section以外で構成されたページ見出し・フォームと、フッターの案内もグループに含めます。
+  const revealGroupSelector = "main section, main .page-intro, main .form-section, .contact-banner";
   const revealSelector = [
     ".hero-content > *",
     ".concept-image",
     ".concept-copy > *",
     ".section-heading > *",
     ".product-grid > li",
-    ".lineup-action"
+    ".lineup-action",
+    ".product-layout > .product-image",
+    ".product-copy > *",
+    ".form-intro",
+    ".contact-form"
   ].join(", ");
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -168,9 +174,11 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     });
   }, { threshold: 0.2 });
 
-  document.querySelectorAll("main section").forEach((section) => {
-    // 直下の子要素やカード全体を選び、入れ子の画像・文章の二重アニメーションを防ぎます。
-    const revealItems = section.querySelectorAll(revealSelector);
+  document.querySelectorAll(revealGroupSelector).forEach((section) => {
+    // DOMの順に取得し、別グループの要素や、カード・フォームなどの対象内にある要素は除きます。
+    const revealItems = Array.from(section.querySelectorAll(revealSelector)).filter((item) => {
+      return item.closest(revealGroupSelector) === section && !item.parentElement.closest(revealSelector);
+    });
 
     if (revealItems.length > 0) {
       revealItems.forEach((item, index) => {
